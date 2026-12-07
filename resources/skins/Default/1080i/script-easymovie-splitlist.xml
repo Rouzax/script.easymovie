@@ -51,7 +51,7 @@
                 <top>-2</top>
                 <width>1404</width>
                 <height>804</height>
-                <texture border="12" colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
+                <texture border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
             </control>
 
             <!-- Rounded dark panel background -->
@@ -81,7 +81,7 @@
                         <width>730</width>
                         <height>40</height>
                         <font>font36_title</font>
-                        <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                        <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                         <label>$INFO[Window.Property(EasyMovie.AddonName)]</label>
                     </control>
 
@@ -105,7 +105,7 @@
                     <top>66</top>
                     <width>1340</width>
                     <height>2</height>
-                    <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
+                    <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
                 </control>
 
                 <!-- Movie list -->
@@ -190,7 +190,7 @@
                             <top>0</top>
                             <width>730</width>
                             <height>68</height>
-                            <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentBG)]">easymovie/white.png</texture>
+                            <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentBG)]">easymovie/white.png</texture>
                         </control>
 
                         <!-- Movie title -->
@@ -201,7 +201,7 @@
                             <height>28</height>
                             <aligny>center</aligny>
                             <font>font12</font>
-                            <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                            <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                             <label>$INFO[ListItem.Label]</label>
                         </control>
 
@@ -237,7 +237,7 @@
                             <top>19</top>
                             <width>24</width>
                             <height>24</height>
-                            <texture colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/IconWatched.png</texture>
+                            <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/IconWatched.png</texture>
                             <visible>!String.IsEmpty(ListItem.Property(watched))</visible>
                         </control>
 
@@ -247,7 +247,7 @@
                             <top>19</top>
                             <width>24</width>
                             <height>24</height>
-                            <texture colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/movieset.png</texture>
+                            <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/movieset.png</texture>
                             <visible>!String.IsEmpty(ListItem.Property(set_name))</visible>
                         </control>
                     </focusedlayout>
@@ -271,12 +271,12 @@
                         <font>font12</font>
                         <textoffsetx>10</textoffsetx>
                         <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>$INFO[Window.Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
+                        <focusedcolor>$INFO[Window(Home).Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
                         <label>$ADDON[script.easymovie 32310]</label>
                         <onup>655</onup>
                         <onright>11</onright>
                         <onleft>11</onleft>
-                        <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
+                        <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
                         <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                     </control>
 
@@ -291,12 +291,12 @@
                         <font>font12</font>
                         <textoffsetx>10</textoffsetx>
                         <textcolor>FFFFFFFF</textcolor>
-                        <focusedcolor>$INFO[Window.Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
+                        <focusedcolor>$INFO[Window(Home).Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
                         <label>$ADDON[script.easymovie 32311]</label>
                         <onup>655</onup>
                         <onright>10</onright>
                         <onleft>10</onleft>
-                        <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
+                        <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
                         <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                     </control>
                 </control>
@@ -323,7 +323,7 @@
                         <top>413</top>
                         <width>590</width>
                         <height>2</height>
-                        <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
+                        <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
                     </control>
 
                     <!-- Movie title -->
@@ -334,7 +334,7 @@
                         <height>35</height>
                         <align>center</align>
                         <font>font13</font>
-                        <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                        <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                         <label>$INFO[Container(655).ListItem.Label]</label>
                     </control>
 
@@ -385,7 +385,7 @@
                         <height>28</height>
                         <align>center</align>
                         <font>font10</font>
-                        <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                        <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                         <label>$INFO[Container(655).ListItem.Property(set_name)]</label>
                         <visible>!String.IsEmpty(Container(655).ListItem.Property(set_name))</visible>
                     </control>
@@ -396,7 +396,7 @@
                         <top>521</top>
                         <width>590</width>
                         <height>2</height>
-                        <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
+                        <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
                         <visible>String.IsEmpty(Container(655).ListItem.Property(set_name))</visible>
                     </control>
 
@@ -406,7 +406,7 @@
                         <top>550</top>
                         <width>590</width>
                         <height>2</height>
-                        <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
+                        <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
                         <visible>!String.IsEmpty(Container(655).ListItem.Property(set_name))</visible>
                     </control>
 

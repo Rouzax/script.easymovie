@@ -25,6 +25,7 @@ from resources.lib.constants import (
     ACTION_PREVIOUS_MENU,
     ADDON_ID,
 )
+from resources.lib.ui import ThemedDialog
 
 # KODI-FONT-WORKAROUND (kodi#28534): remove when Kodi lets addons register their
 # own dialog fonts. See skin_fonts.py DELETION GUIDE and _get_addon_path below.
@@ -63,7 +64,7 @@ def _get_addon_path(addon_id: Optional[str] = None) -> str:
     return ensure_generated(addon_id or ADDON_ID)
 
 
-class SelectDialog(xbmcgui.WindowXMLDialog):
+class SelectDialog(ThemedDialog):
     """Multi-purpose selection dialog with checkbox support."""
 
     def __init__(self, *args, **kwargs):
@@ -80,9 +81,6 @@ class SelectDialog(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         """Populate the dialog when it opens."""
-        from resources.lib.ui import apply_theme
-        apply_theme(self, self._addon_id)
-
         cast(xbmcgui.ControlLabel, self.getControl(SELECT_HEADING)).setLabel(self.heading)
 
         list_control = cast(xbmcgui.ControlList, self.getControl(SELECT_LIST))
@@ -161,7 +159,7 @@ class SelectDialog(xbmcgui.WindowXMLDialog):
         return self._back_pressed
 
 
-class ConfirmDialog(xbmcgui.WindowXMLDialog):
+class ConfirmDialog(ThemedDialog):
     """Simple yes/no confirmation dialog."""
 
     def __init__(self, *args, **kwargs):
@@ -176,9 +174,6 @@ class ConfirmDialog(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         """Set up the dialog labels."""
-        from resources.lib.ui import apply_theme
-        apply_theme(self, self._addon_id)
-
         cast(xbmcgui.ControlLabel, self.getControl(CONFIRM_HEADING)).setLabel(self.heading)
         cast(xbmcgui.ControlLabel, self.getControl(CONFIRM_MESSAGE)).setLabel(self.message)
         if self.yes_label:
@@ -206,7 +201,7 @@ class ConfirmDialog(xbmcgui.WindowXMLDialog):
             self.close()
 
 
-class ResumeDialog(xbmcgui.WindowXMLDialog):
+class ResumeDialog(ThemedDialog):
     """Resume movie dialog with poster artwork."""
 
     def __init__(self, *args, **kwargs):
@@ -226,9 +221,6 @@ class ResumeDialog(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         """Set up the dialog labels and poster."""
-        from resources.lib.ui import apply_theme
-        apply_theme(self, self._addon_id)
-
         cast(xbmcgui.ControlLabel, self.getControl(RESUME_HEADING)).setLabel(self.heading)
         cast(xbmcgui.ControlLabel, self.getControl(RESUME_MESSAGE)).setLabel(self.title_text)
         cast(xbmcgui.ControlLabel, self.getControl(RESUME_SUBTITLE)).setLabel(self.subtitle)

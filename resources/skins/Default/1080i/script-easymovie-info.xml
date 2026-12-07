@@ -53,7 +53,7 @@
             <left>80</left><top>165</top>
             <control type="image">
                 <left>-3</left><top>-3</top><width>406</width><height>606</height>
-                <texture colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/white.png</texture>
+                <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/white.png</texture>
             </control>
             <control type="image" id="20">
                 <left>0</left><top>0</top><width>400</width><height>600</height>
@@ -66,7 +66,7 @@
         <control type="label" id="2">
             <left>80</left><top>36</top><width>1760</width><height>56</height>
             <font>font36_title</font>
-            <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+            <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
             <label>-</label>
         </control>
         <!-- Tagline -->
@@ -79,7 +79,7 @@
         <!-- Accent separator under the header (full width) -->
         <control type="image">
             <left>80</left><top>130</top><width>1760</width><height>2</height>
-            <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
+            <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
         </control>
 
         <!-- Cast strip: wider portrait tiles, scrollable (Up from Play focuses it) -->
@@ -118,7 +118,7 @@
             <focusedlayout width="200" height="288">
                 <control type="image">
                     <left>27</left><top>0</top><width>146</width><height>216</height>
-                    <texture colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/white.png</texture>
+                    <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/white.png</texture>
                 </control>
                 <control type="image">
                     <left>30</left><top>3</top><width>140</width><height>210</height>
@@ -128,7 +128,7 @@
                 <control type="label">
                     <left>0</left><top>217</top><width>200</width><height>36</height>
                     <font>font10</font><align>center</align>
-                    <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                    <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                     <label>$INFO[ListItem.Label]</label>
                 </control>
                 <control type="label">
@@ -159,7 +159,7 @@
                 <control type="label">
                     <left>0</left><top>0</top><width>115</width><height>40</height>
                     <font>font10</font><aligny>center</aligny>
-                    <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                    <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                     <label>$INFO[ListItem.Label]</label>
                 </control>
                 <control type="label">
@@ -184,8 +184,8 @@
                 <align>center</align><aligny>center</aligny>
                 <font>font12</font><textoffsetx>10</textoffsetx>
                 <textcolor>FFFFFFFF</textcolor>
-                <focusedcolor>$INFO[Window.Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
-                <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
+                <focusedcolor>$INFO[Window(Home).Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
+                <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
                 <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
             </control>
         </control>

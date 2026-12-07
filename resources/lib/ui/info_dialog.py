@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional, Tuple, cast
 import xbmcgui
 
 from resources.lib.constants import ACTION_NAV_BACK, ACTION_PREVIOUS_MENU, ADDON_ID
+from resources.lib.ui import ThemedDialog
 
 # KODI-FONT-WORKAROUND (kodi#28534): ensure_generated adapts this dialog's fonts
 # to the active skin. Remove when Kodi lets addons register their own dialog
@@ -121,7 +122,7 @@ INFO_META_LIST = 500
 INFO_RESULT_PLAY = "__info_play__"
 
 
-class InfoDialog(xbmcgui.WindowXMLDialog):
+class InfoDialog(ThemedDialog):
     """Fullscreen movie info dialog rendered from full movie details."""
 
     def __init__(self, *args, **kwargs):
@@ -132,8 +133,6 @@ class InfoDialog(xbmcgui.WindowXMLDialog):
         self.result: Optional[str] = None
 
     def onInit(self) -> None:
-        from resources.lib.ui import apply_theme
-        apply_theme(self, self._addon_id)
         d = self.details
         art = d.get("art", {}) or {}
 
