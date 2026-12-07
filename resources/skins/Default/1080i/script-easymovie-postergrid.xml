@@ -16,7 +16,6 @@
         11  - Re-roll button
 -->
 <window>
-    <defaultcontrol>655</defaultcontrol>
     <visible>!System.ScreenSaverActive</visible>
 
     <controls>
