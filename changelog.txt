@@ -1,3 +1,32 @@
+v1.4.1 (2026-12-07)
+--------------------------
+Bug Fixes:
+  - Fixed: the theme colours of an open EasyMovie dialog (accent, frame,
+    heading, focused button) could turn white or vanish for a frame while
+    the video library was written. Kodi expands a colour's $INFO without
+    a window context, so an unqualified Window.Property() was read from
+    whichever window drew on top. Each window now publishes its add-on's
+    theme on the Home window as it opens (ThemedDialog.doModal()), and
+    the skin XML reads Window(Home).Property(EasyMovie.*).
+  - Fixed: on skins without EasyMovie's font names, dialog headings drew
+    in the regular face. The skin font matcher now weighs each font's
+    weight, family and case: font*_title anchors prefer a bold face and
+    the rest a regular one. The adapted-skin cache key now carries a
+    digest of the shipped windows and a mapping revision, so existing
+    adapted copies are rebuilt.
+  - Fixed: every open of the Posters view logged "Control 655 ... has
+    been asked to focus, but it can't". The window no longer names the
+    still-empty list as its default control.
+
+Internal:
+  - tests/test_window_xml.py checks every window XML against the
+    cross-skin rules; tests/test_theme.py covers theme publishing.
+  - Removed the unused Includes.xml (add-on windows cannot use
+    includes) and ui.apply_theme.
+  - Bumped dev tools (ruff, pyflakes, coverage, pytest-mock, pre-commit)
+    and actions/setup-python; .github/sync-labels.sh is no longer marked
+    executable.
+
 v1.4.0 (2026-11-07)
 --------------------------
 New Features:
