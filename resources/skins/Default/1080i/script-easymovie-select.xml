@@ -60,7 +60,7 @@
                 <top>-2</top>
                 <width>604</width>
                 <height>584</height>
-                <texture border="12" colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
+                <texture border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
             </control>
 
             <!-- Rounded dark panel background -->
@@ -80,7 +80,7 @@
                 <width>540</width>
                 <height>40</height>
                 <align>center</align>
-                <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                 <font>font36_title</font>
                 <label>-</label>
             </control>
@@ -91,7 +91,7 @@
                 <top>66</top>
                 <width>540</width>
                 <height>2</height>
-                <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
+                <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
             </control>
 
             <!-- Scrollable list (ID 100) -->
@@ -139,7 +139,7 @@
                         <top>13</top>
                         <width>24</width>
                         <height>24</height>
-                        <texture colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/check_on.png</texture>
+                        <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/check_on.png</texture>
                         <visible>[String.IsEqual(ListItem.Property(checked),true)] + !String.IsEqual(Window.Property(EasyMovie.SingleSelect),true) + !String.IsEqual(ListItem.Property(is_header),true)</visible>
                     </control>
 
@@ -177,7 +177,7 @@
                         <top>0</top>
                         <width>540</width>
                         <height>50</height>
-                        <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentBG)]">easymovie/white.png</texture>
+                        <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentBG)]">easymovie/white.png</texture>
                         <visible>!String.IsEqual(ListItem.Property(is_header),true)</visible>
                     </control>
 
@@ -211,7 +211,7 @@
                         <top>13</top>
                         <width>24</width>
                         <height>24</height>
-                        <texture colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/check_on.png</texture>
+                        <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/check_on.png</texture>
                         <visible>[String.IsEqual(ListItem.Property(checked),true)] + !String.IsEqual(Window.Property(EasyMovie.SingleSelect),true) + !String.IsEqual(ListItem.Property(is_header),true)</visible>
                     </control>
 
@@ -223,7 +223,7 @@
                         <height>50</height>
                         <aligny>center</aligny>
                         <font>font12</font>
-                        <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                        <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>!String.IsEqual(Window.Property(EasyMovie.SingleSelect),true) + !String.IsEqual(ListItem.Property(is_header),true)</visible>
                     </control>
@@ -235,7 +235,7 @@
                         <height>50</height>
                         <aligny>center</aligny>
                         <font>font12</font>
-                        <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                        <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                         <label>$INFO[ListItem.Label]</label>
                         <visible>String.IsEqual(Window.Property(EasyMovie.SingleSelect),true) + !String.IsEqual(ListItem.Property(is_header),true)</visible>
                     </control>
@@ -262,10 +262,10 @@
                     <font>font12</font>
                     <textoffsetx>10</textoffsetx>
                     <textcolor>FFFFFFFF</textcolor>
-                    <focusedcolor>$INFO[Window.Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
+                    <focusedcolor>$INFO[Window(Home).Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
                     <onup>100</onup>
                     <label>$ADDON[script.easymovie 32302]</label>
-                    <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
+                    <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
                     <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                 </control>
 
@@ -278,11 +278,11 @@
                     <font>font12</font>
                     <textoffsetx>10</textoffsetx>
                     <textcolor>FFFFFFFF</textcolor>
-                    <focusedcolor>$INFO[Window.Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
+                    <focusedcolor>$INFO[Window(Home).Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
                     <onup>100</onup>
                     <visible>!String.IsEqual(Window.Property(EasyMovie.SingleSelect),true)</visible>
                     <label>$ADDON[script.easymovie 32300]</label>
-                    <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
+                    <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
                     <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                 </control>
             </control>

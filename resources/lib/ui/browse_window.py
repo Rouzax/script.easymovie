@@ -37,6 +37,7 @@ from resources.lib.constants import (
     VIEW_SPLIT_VIEW,
 )
 from resources.lib.data.queries import get_movie_full_details_query
+from resources.lib.ui import ThemedDialog, publish_colors
 from resources.lib.ui.info_dialog import INFO_RESULT_PLAY, show_info_dialog
 from resources.lib.utils import get_logger, json_query
 
@@ -62,7 +63,7 @@ VIEW_XML_MAP = {
 log = get_logger('browse')
 
 
-class BrowseWindow(xbmcgui.WindowXMLDialog):
+class BrowseWindow(ThemedDialog):
     """Browse window for displaying and selecting movies.
 
     Supports all 5 viewing modes via different XML files.
@@ -104,9 +105,6 @@ class BrowseWindow(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         """Populate the list when the window opens."""
-        from resources.lib.ui import apply_theme
-        apply_theme(self, self._addon_id)
-
         # Set addon name for skin heading (shows clone name for clones)
         self.setProperty(
             'EasyMovie.AddonName',
@@ -222,8 +220,7 @@ class BrowseWindow(xbmcgui.WindowXMLDialog):
             or action.getButtonCode() == 0xF054
         ):
             self._theme_index = (self._theme_index + 1) % len(THEME_COLORS)
-            for prop, value in THEME_COLORS[self._theme_index].items():
-                self.setProperty(prop, value)
+            publish_colors(THEME_COLORS[self._theme_index])
             xbmcgui.Dialog().notification(
                 "Theme", THEME_NAMES[self._theme_index], time=1500)
         elif action_id == ACTION_CONTEXT_MENU:

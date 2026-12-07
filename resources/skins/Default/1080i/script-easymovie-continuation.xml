@@ -56,7 +56,7 @@
                 <top>-2</top>
                 <width>804</width>
                 <height>494</height>
-                <texture border="12" colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
+                <texture border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
             </control>
 
             <!-- Rounded dark panel background -->
@@ -76,7 +76,7 @@
                 <width>740</width>
                 <height>40</height>
                 <align>center</align>
-                <textcolor>$INFO[Window.Property(EasyMovie.Accent)]</textcolor>
+                <textcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</textcolor>
                 <font>font36_title</font>
                 <label></label>
             </control>
@@ -87,7 +87,7 @@
                 <top>66</top>
                 <width>740</width>
                 <height>2</height>
-                <texture colordiffuse="$INFO[Window.Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
+                <texture colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentGlow)]">easymovie/line_fade.png</texture>
             </control>
 
             <!-- Movie Poster (ID 20) -->
@@ -145,8 +145,8 @@
                     <font>font12</font>
                     <textoffsetx>10</textoffsetx>
                     <textcolor>FFFFFFFF</textcolor>
-                    <focusedcolor>$INFO[Window.Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
-                    <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
+                    <focusedcolor>$INFO[Window(Home).Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
+                    <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
                     <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                 </control>
 
@@ -159,8 +159,8 @@
                     <font>font12</font>
                     <textoffsetx>10</textoffsetx>
                     <textcolor>FFFFFFFF</textcolor>
-                    <focusedcolor>$INFO[Window.Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
-                    <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
+                    <focusedcolor>$INFO[Window(Home).Property(EasyMovie.ButtonTextFocused)]</focusedcolor>
+                    <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.ButtonFocus)]">easymovie/white_rounded.png</texturefocus>
                     <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                 </control>
             </control>

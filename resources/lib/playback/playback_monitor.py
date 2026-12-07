@@ -31,6 +31,7 @@ from resources.lib.constants import (
 )
 from resources.lib.data.movie_sets import get_next_in_set
 from resources.lib.data.queries import build_add_movie_query
+from resources.lib.ui import ThemedDialog
 from resources.lib.utils import get_logger, json_query, lang
 
 # Control IDs for the continuation dialog
@@ -46,7 +47,7 @@ CONT_POSTER = 20
 log = get_logger('playback')
 
 
-class ContinuationDialog(xbmcgui.WindowXMLDialog):
+class ContinuationDialog(ThemedDialog):
     """Countdown dialog for movie set continuation and set warning prompts.
 
     Args:
@@ -109,9 +110,6 @@ class ContinuationDialog(xbmcgui.WindowXMLDialog):
 
     def onInit(self) -> None:
         """Set up the dialog."""
-        from resources.lib.ui import apply_theme
-        apply_theme(self, self._addon_id)
-
         heading = self._heading or xbmcaddon.Addon(self._addon_id).getAddonInfo('name')
         cast(xbmcgui.ControlLabel, self.getControl(CONT_HEADING)).setLabel(heading)
         cast(xbmcgui.ControlLabel, self.getControl(CONT_MESSAGE)).setLabel(self._message)

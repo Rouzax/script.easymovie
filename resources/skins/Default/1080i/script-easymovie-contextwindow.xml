@@ -58,7 +58,7 @@
                 <top>-2</top>
                 <width>484</width>
                 <height>174</height>
-                <texture border="12" colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
+                <texture border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
             </control>
 
             <!-- Menu Background -->
@@ -93,8 +93,8 @@
                     <font>font12</font>
                     <textoffsetx>25</textoffsetx>
                     <textcolor>ffFFFFFF</textcolor>
-                    <focusedcolor>$INFO[Window.Property(EasyMovie.Accent)]</focusedcolor>
-                    <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.AccentBG)]">easymovie/white_rounded.png</texturefocus>
+                    <focusedcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</focusedcolor>
+                    <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentBG)]">easymovie/white_rounded.png</texturefocus>
                     <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                 </control>
 
@@ -107,8 +107,8 @@
                     <font>font12</font>
                     <textoffsetx>25</textoffsetx>
                     <textcolor>ffFFFFFF</textcolor>
-                    <focusedcolor>$INFO[Window.Property(EasyMovie.Accent)]</focusedcolor>
-                    <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.AccentBG)]">easymovie/white_rounded.png</texturefocus>
+                    <focusedcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</focusedcolor>
+                    <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentBG)]">easymovie/white_rounded.png</texturefocus>
                     <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                 </control>
 
@@ -139,7 +139,7 @@
                 <top>-2</top>
                 <width>484</width>
                 <height>114</height>
-                <texture border="12" colordiffuse="$INFO[Window.Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
+                <texture border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.Accent)]">easymovie/white_rounded.png</texture>
             </control>
 
             <!-- Menu Background -->
@@ -172,8 +172,8 @@
                     <font>font12</font>
                     <textoffsetx>25</textoffsetx>
                     <textcolor>ffFFFFFF</textcolor>
-                    <focusedcolor>$INFO[Window.Property(EasyMovie.Accent)]</focusedcolor>
-                    <texturefocus border="12" colordiffuse="$INFO[Window.Property(EasyMovie.AccentBG)]">easymovie/white_rounded.png</texturefocus>
+                    <focusedcolor>$INFO[Window(Home).Property(EasyMovie.Accent)]</focusedcolor>
+                    <texturefocus border="12" colordiffuse="$INFO[Window(Home).Property(EasyMovie.AccentBG)]">easymovie/white_rounded.png</texturefocus>
                     <texturenofocus border="12" colordiffuse="1fFFFFFF">easymovie/white_rounded.png</texturenofocus>
                 </control>
 

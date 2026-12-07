@@ -19,6 +19,7 @@ from typing import Any, Dict, Optional, cast
 import xbmcgui
 
 from resources.lib.constants import ACTION_NAV_BACK, ACTION_PREVIOUS_MENU, ADDON_ID
+from resources.lib.ui import ThemedDialog
 from resources.lib.utils import get_logger, lang
 
 # Context menu action constants
@@ -34,7 +35,7 @@ _BUTTON_PLAY_SINGLE = 130
 log = get_logger('ui')
 
 
-class ContextMenuWindow(xbmcgui.WindowXMLDialog):
+class ContextMenuWindow(ThemedDialog):
     """Themed context menu dialog for the browse window."""
 
     def __init__(self, *args, **kwargs):
@@ -51,9 +52,6 @@ class ContextMenuWindow(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         """Set up button labels and visibility."""
-        from resources.lib.ui import apply_theme
-        apply_theme(self, self._addon_id)
-
         log.debug("Context menu opened", event="ui.context_open",
                   has_set=self._has_set)
 
