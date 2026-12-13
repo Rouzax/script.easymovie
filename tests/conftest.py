@@ -17,3 +17,14 @@ def reset_logger():
     StructuredLogger._initialized = False
     yield
     StructuredLogger._initialized = False
+
+
+@pytest.fixture
+def kodi(tmp_path, monkeypatch):
+    """A fake Kodi with a copy of the add-on installed under tmp_path."""
+    from clone_kodi import FakeKodi
+
+    from resources.lib import utils
+    # Cached by an earlier test, or left for a later one.
+    monkeypatch.setattr(utils, '_addon', None)
+    return FakeKodi(tmp_path, monkeypatch)
