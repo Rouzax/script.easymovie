@@ -31,6 +31,8 @@ class FakeKodi:
         self.settings = {}
         self.enabled = {}
         self.scan_works = True
+        # Enables Kodi ignores before it takes one, as a busy Kodi sometimes does.
+        self.ignored_enables = 0
         self.waited_for_scan = False
         self.removed_textures = []
         self.messages = []
@@ -130,7 +132,10 @@ class FakeKodi:
     def _rpc(self, text):
         request = json.loads(text)
         method, params = request['method'], request.get('params', {})
-        if method == 'Addons.SetAddonEnabled' and params['addonid'] in self.enabled:
+        if (method == 'Addons.SetAddonEnabled' and params['enabled']
+                and self.ignored_enables and params['addonid'] in self.enabled):
+            self.ignored_enables -= 1
+        elif method == 'Addons.SetAddonEnabled' and params['addonid'] in self.enabled:
             self.enabled[params['addonid']] = params['enabled']
         elif method == 'Addons.GetAddonDetails':
             if params['addonid'] not in self.enabled:

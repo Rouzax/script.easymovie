@@ -3,8 +3,9 @@ Build a copy (clone) of EasyMovie from the main add-on, without any dialog.
 
 Creating a copy, updating one from its launch prompt and the service's
 automatic update all build the same way, here. A build goes to a temp
-folder first; the old copy is replaced only once every step worked, so a
-failed build leaves the old copy as it was.
+folder of its own first; the old copy is replaced only once every step
+worked, and is moved back if the swap itself fails, so a failed build
+leaves the old copy as it was.
 
 Logging:
     Logger: 'data'
@@ -14,6 +15,7 @@ Logging:
 """
 import os
 import shutil
+import tempfile
 from typing import Callable, List, Optional, Tuple
 from xml.etree import ElementTree as ET
 
@@ -159,6 +161,28 @@ def _set_icon(clone_path: str, clone_id: str, choice: str) -> None:
         shutil.copy2(saved, icon)
 
 
+def _swap(build_path: str, clone_path: str, clone_id: str, temp_base: str) -> None:
+    """Put the build in place of the copy; on any failure the old copy comes back.
+
+    The old copy is moved aside rather than deleted, so a move that fails
+    half-way (a full disk, Kodi closing) never leaves the copy missing.
+    """
+    backup = ''
+    if os.path.isdir(clone_path):
+        backup = tempfile.mkdtemp(prefix=f'easymovie_old_{clone_id}_', dir=temp_base)
+        os.rmdir(backup)
+        shutil.move(clone_path, backup)
+    try:
+        shutil.move(build_path, clone_path)
+    except BaseException:
+        if backup:
+            shutil.rmtree(clone_path, ignore_errors=True)
+            shutil.move(backup, clone_path)
+        raise
+    if backup:
+        shutil.rmtree(backup, ignore_errors=True)
+
+
 def _no_progress(_percent: int, _text: str) -> None:
     pass
 
@@ -172,21 +196,21 @@ def build_clone(src_path: str, clone_path: str, clone_id: str, clone_name: str,
     ``icon_choice`` is the copy's icon setting: '' gives the default icon.
     """
     report: Progress = progress or _no_progress
-    temp_path = os.path.join(xbmcvfs.translatePath('special://temp/'),
-                             f'easymovie_build_{clone_id}')
+    temp_base = xbmcvfs.translatePath('special://temp/')
+    os.makedirs(temp_base, exist_ok=True)
+    # A folder of its own: two builds of the same copy (the service and an
+    # update started from the copy's prompt) must not clear each other's.
+    build_path = tempfile.mkdtemp(prefix=f'easymovie_build_{clone_id}_', dir=temp_base)
     try:
-        if os.path.isdir(temp_path):
-            shutil.rmtree(temp_path, ignore_errors=True)
         report(10, "Copying addon files...")
-        shutil.copytree(src_path, temp_path, ignore=_IGNORE)
+        shutil.copytree(src_path, build_path, ignore=_IGNORE, dirs_exist_ok=True)
         report(25, "Configuring clone...")
-        _configure(temp_path, clone_id, clone_name, version, report)
+        _configure(build_path, clone_id, clone_name, version, report)
         report(85, "Installing clone...")
-        if os.path.isdir(clone_path):
-            shutil.rmtree(clone_path)
-        shutil.move(temp_path, clone_path)
-    except Exception:
-        shutil.rmtree(temp_path, ignore_errors=True)
+        _swap(build_path, clone_path, clone_id, temp_base)
+    except BaseException:
+        # BaseException too: Kodi stops a running add-on with SystemExit
+        shutil.rmtree(build_path, ignore_errors=True)
         raise
 
     # An icon is not worth failing a build for
@@ -212,6 +236,12 @@ def register_clone(clone_id: str) -> bool:
             break
         xbmc.sleep(_FIND_POLL_MS)
     set_enabled(clone_id, False)
+    xbmc.sleep(500)
+    set_enabled(clone_id, True)
+    if is_enabled(clone_id):
+        return True
+    # A busy Kodi sometimes drops the enable; a disabled copy disappears from
+    # the user's menu, so ask once more.
     xbmc.sleep(500)
     set_enabled(clone_id, True)
     if is_enabled(clone_id):

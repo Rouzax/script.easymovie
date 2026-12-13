@@ -38,7 +38,11 @@ import xbmc  # noqa: E402
 import xbmcaddon  # noqa: E402
 import xbmcgui  # noqa: E402
 
-from resources.lib.constants import ADDON_ID, ADDON_NAME  # noqa: E402
+from resources.lib.constants import (  # noqa: E402
+    ADDON_ID,
+    ADDON_NAME,
+    PROP_CLONE_UPDATING_PREFIX,
+)
 from resources.lib.data.clone_builder import (  # noqa: E402
     build_clone,
     icon_choice,
@@ -64,15 +68,33 @@ def run_update(
         clone_id: Sanitized addon ID (e.g., script.easymovie.kids_movies).
         clone_name: Human-readable name (e.g., "Kids Movies").
     """
-    version = xbmcaddon.Addon(ADDON_ID).getAddonInfo('version')
     dialog = xbmcgui.Dialog()
+    window = xbmcgui.Window(10000)
+    updating = PROP_CLONE_UPDATING_PREFIX + clone_id
+    # The service may be updating this copy already. Copies on older versions
+    # do not check this before starting the script, so the script checks.
+    if window.getProperty(updating):
+        log.info("Clone is being updated", event="clone.update_busy",
+                 clone_id=clone_id)
+        dialog.ok(ADDON_NAME, lang(32721))
+        return
+    window.setProperty(updating, 'true')
+    try:
+        _update(src_path, clone_path, clone_id, clone_name, dialog)
+    finally:
+        window.clearProperty(updating)
+
+
+def _update(src_path: str, clone_path: str, clone_id: str, clone_name: str,
+            dialog: xbmcgui.Dialog) -> None:
+    version = xbmcaddon.Addon(ADDON_ID).getAddonInfo('version')
     progress = xbmcgui.DialogProgress()
     progress.create(ADDON_NAME, "Updating clone...")
     try:
         build_clone(src_path, clone_path, clone_id, clone_name, version,
                     icon_choice(clone_id), progress.update)
         progress.update(90, "Registering with Kodi...")
-        register_clone(clone_id)
+        enabled = register_clone(clone_id)
         mark_updated(clone_id, version)
         progress.update(100, "Complete!")
     except Exception:
@@ -84,7 +106,10 @@ def run_update(
     xbmc.sleep(500)
     progress.close()
     log.info("Clone updated", event="clone.update", clone_id=clone_id,
-             version=version)
+             version=version, enabled=enabled)
+    if not enabled:
+        dialog.ok(ADDON_NAME, lang(32722))
+        return
     dialog.ok(ADDON_NAME, lang(32713) + '\n' + lang(32714))
 
 
