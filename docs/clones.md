@@ -20,6 +20,8 @@ Create multiple EasyMovie instances with completely independent settings. Each c
 5. A progress dialog shows the creation steps
 6. Restart Kodi when prompted
 
+If EasyMovie says the copy was created but Kodi did not enable it, see [New Clone Is Disabled](troubleshooting-and-faq.md#new-clone-is-disabled).
+
 ## What Gets Created
 
 A new addon appears in **Add-ons > Program add-ons**:

@@ -12,8 +12,9 @@ Update Process:
     2. Remove clone-only files, replace with clone templates
     3. Update addon ID references in settings, scripts, skins, language
     4. Remove old clone, move temp to final location
-    5. Re-register with Kodi
-    6. Set window property flag to prevent update loop
+    5. Give the clone its own icon: the user's choice, or the default
+    6. Re-register with Kodi
+    7. Set window property flag to prevent update loop
 
 Arguments (via sys.argv):
     1. src_path: Path to main EasyMovie installation
@@ -24,10 +25,11 @@ Arguments (via sys.argv):
 Logging:
     Uses xbmc.log() directly (not StructuredLogger) due to import constraints.
 """
+import json
 import os
 import shutil
 import sys
-from typing import Optional
+from typing import Any, Dict, Optional
 from xml.etree import ElementTree as ET
 
 import xbmc
@@ -73,6 +75,53 @@ def _replace_in_file(filepath: str, old: str, new: str) -> None:
         f.write(content.replace(old, new))
 
 
+def _rpc(method: str, params: Dict[str, Any]) -> Dict[str, Any]:
+    """Run a JSON-RPC method; its result, or {} when there is none."""
+    response = json.loads(xbmc.executeJSONRPC(json.dumps(
+        {"jsonrpc": "2.0", "id": 1, "method": method, "params": params})))
+    result = response.get('result')
+    return result if isinstance(result, dict) else {}
+
+
+def _icon_choice(clone_id: str) -> str:
+    """The icon chosen in the clone's settings, '' when there is none."""
+    try:
+        return xbmcaddon.Addon(clone_id).getSetting('icon_choice')
+    except RuntimeError:
+        return ''  # Kodi does not load a disabled add-on
+
+
+def _set_icon(clone_path: str, clone_id: str, choice: str) -> None:
+    """Give the updated clone its own icon: the user's, or the default one.
+
+    The copied icon.png is the main add-on's, which may be a choice made
+    there. A built-in icon whose saved copy is missing is saved again.
+    """
+    icon = os.path.join(clone_path, 'icon.png')
+    saved = xbmcvfs.translatePath(
+        f'special://profile/addon_data/{clone_id}/custom_icon.png'
+    )
+    shutil.copy2(os.path.join(clone_path, 'icon_default.png'), icon)
+
+    prefix, _, name = choice.partition(':')
+    built_in = os.path.join(clone_path, 'resources', 'icons', name)
+    if (not os.path.isfile(saved) and prefix == 'built-in'
+            and name == os.path.basename(name) and os.path.isfile(built_in)):
+        shutil.copy2(built_in, icon)
+        os.makedirs(os.path.dirname(saved), exist_ok=True)
+        shutil.copy2(built_in, saved)
+    elif os.path.isfile(saved):
+        shutil.copy2(saved, icon)
+
+
+def _forget_cached_icon(clone_id: str) -> None:
+    """Kodi shows its cached copy of a replaced picture for a day or longer."""
+    found = _rpc('Textures.GetTextures', {
+        "filter": {"field": "url", "operator": "contains", "value": clone_id}})
+    for texture in found.get('textures', []):
+        _rpc('Textures.RemoveTexture', {"textureid": texture['textureid']})
+
+
 def run_update(
     src_path: str,
     clone_path: str,
@@ -88,6 +137,8 @@ def run_update(
         clone_name: Human-readable name (e.g., "Kids Movies").
     """
     parent_version = _main_addon.getAddonInfo('version')
+    # Read before the old clone is removed and Kodi forgets the add-on
+    icon_choice = _icon_choice(clone_id)
 
     # Use temp folder for atomic operation
     temp_base = xbmcvfs.translatePath('special://temp/')
@@ -215,14 +266,6 @@ def run_update(
                     f'$ADDON[{clone_id} ',
                 )
 
-        # Restore custom icon if user had one
-        custom_icon = xbmcvfs.translatePath(
-            f'special://profile/addon_data/{clone_id}/custom_icon.png'
-        )
-        if os.path.isfile(custom_icon):
-            shutil.copy2(custom_icon, os.path.join(temp_path, 'icon.png'))
-            _log(f"Restored custom icon for {clone_id}")
-
         progress.update(85, "Installing updated clone...")
         # Remove old clone, move new one into place
         if os.path.isdir(clone_path):
@@ -235,11 +278,18 @@ def run_update(
         progress.close()
         _error_and_exit(e, clone_path)
 
+    # An icon is not worth failing an update for
+    try:
+        _set_icon(clone_path, clone_id, icon_choice)
+        _forget_cached_icon(clone_id)
+    except Exception as e:
+        _log(f"Clone icon not restored: {e}", xbmc.LOGWARNING)
+
     # Register with Kodi
     try:
         progress.update(90, "Registering with Kodi...")
-        xbmc.executebuiltin('UpdateLocalAddons')
-        xbmc.sleep(3000)
+        # The second argument waits for the scan to finish
+        xbmc.executebuiltin('UpdateLocalAddons', True)
 
         progress.update(95, "Enabling clone...")
         xbmc.executeJSONRPC(

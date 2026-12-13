@@ -989,3 +989,7 @@ msgstr ""
 msgctxt "#32717"
 msgid "Rated"
 msgstr ""
+
+msgctxt "#32718"
+msgid "The copy was created, but Kodi did not enable it. You can enable it in Kodi's settings: Add-ons, My add-ons, Program add-ons."
+msgstr ""

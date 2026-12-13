@@ -18,8 +18,9 @@ Clone Lifecycle:
        - Updates addon ID in Python scripts, skin XMLs, language files
 
     3. Registration:
-       - UpdateLocalAddons + disable/enable cycle
-       - Clone appears in Video Addons with the user's name
+       - UpdateLocalAddons, waiting until Kodi lists the clone
+       - Disable/enable cycle, then a check that Kodi enabled it
+       - Clone appears in Program Add-ons with the user's name
 
     4. Usage:
        - Each clone has independent settings (in userdata)
@@ -31,11 +32,12 @@ Logging:
         - clone.create (INFO): Clone created successfully
         - clone.fail (ERROR): Clone creation failed
         - clone.name_fallback (WARNING): Name sanitized to fallback
+        - clone.register_fail (WARNING): Kodi did not enable the new clone
     See LOGGING.md for full guidelines.
 """
 import os
 import shutil
-from typing import List, Tuple
+from typing import List, Optional, Tuple
 from xml.etree import ElementTree as ET
 
 import xbmc
@@ -45,9 +47,13 @@ import xbmcvfs
 
 from resources.lib.constants import ADDON_ID, ADDON_NAME
 from resources.lib.ui.dialogs import show_confirm_dialog
-from resources.lib.utils import get_logger, lang
+from resources.lib.utils import get_logger, json_query, lang
 
 log = get_logger('clone')
+
+# How long Kodi may take to list a new add-on folder after its scan.
+_FIND_TIMEOUT_S = 10
+_FIND_POLL_MS = 250
 
 
 def _sanitize_filename(dirty_string: str) -> str:
@@ -68,6 +74,48 @@ def _replace_in_file(filepath: str, replacements: List[Tuple[str, str]]) -> None
         content = content.replace(old, new)
     with open(filepath, 'w', encoding='utf-8') as f:
         f.write(content)
+
+
+def _is_enabled(addon_id: str) -> Optional[bool]:
+    """Whether Kodi has the add-on enabled; None while it does not know it."""
+    return json_query({
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "Addons.GetAddonDetails",
+        "params": {"addonid": addon_id, "properties": ["enabled"]},
+    }).get('addon', {}).get('enabled')
+
+
+def _set_enabled(addon_id: str, enabled: bool) -> None:
+    json_query({
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "Addons.SetAddonEnabled",
+        "params": {"addonid": addon_id, "enabled": enabled},
+    }, return_result=False)
+
+
+def _register(addon_id: str) -> bool:
+    """Make Kodi find and enable a new add-on folder; True when it is enabled.
+
+    Kodi registers a new folder as disabled, also after a restart, and
+    ignores enabling an add-on it has not found yet, so a fixed wait after
+    the scan leaves the clone disabled on a slow box.
+    """
+    # The second argument waits for the scan to finish.
+    xbmc.executebuiltin('UpdateLocalAddons', True)
+    for _ in range(_FIND_TIMEOUT_S * 1000 // _FIND_POLL_MS):
+        if _is_enabled(addon_id) is not None:
+            break
+        xbmc.sleep(_FIND_POLL_MS)
+    _set_enabled(addon_id, False)
+    xbmc.sleep(500)
+    _set_enabled(addon_id, True)
+    if _is_enabled(addon_id):
+        return True
+    log.warning("Clone not enabled by Kodi", event="clone.register_fail",
+                clone_id=addon_id)
+    return False
 
 
 def create_clone() -> None:
@@ -265,31 +313,21 @@ def create_clone() -> None:
     # Register with Kodi
     try:
         progress.update(90, "Registering with Kodi...")
-        xbmc.executebuiltin('UpdateLocalAddons')
-        xbmc.sleep(3000)
-
-        progress.update(95, "Enabling clone...")
-        xbmc.executeJSONRPC(
-            '{"jsonrpc":"2.0","method":"Addons.SetAddonEnabled",'
-            f'"id":1,"params":{{"addonid":"{clone_id}","enabled":false}}}}'
-        )
-        xbmc.sleep(500)
-        xbmc.executeJSONRPC(
-            '{"jsonrpc":"2.0","method":"Addons.SetAddonEnabled",'
-            f'"id":1,"params":{{"addonid":"{clone_id}","enabled":true}}}}'
-        )
-        xbmc.sleep(1000)
-
+        enabled = _register(clone_id)
         progress.update(100, "Complete!")
-        xbmc.sleep(500)
     except Exception:
-        log.warning("Addon registration may have failed",
-                    event="clone.fail", clone_id=clone_id)
+        log.exception("Clone registration failed", event="clone.register_fail",
+                      clone_id=clone_id)
+        enabled = False
     finally:
         progress.close()
 
     log.info("Clone created successfully", event="clone.create",
              clone_id=clone_id, name=clone_name, version=parent_version)
+
+    if not enabled:
+        dialog.ok(ADDON_NAME, lang(32718))
+        return
 
     dialog.ok(ADDON_NAME, lang(32705) + '\n' + lang(32706))
 
