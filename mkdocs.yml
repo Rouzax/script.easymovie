@@ -79,6 +79,7 @@ markdown_extensions:
 # out of any local builds.
 exclude_docs: |
   plans/
+  art/
 
 nav:
   - Home: index.md
