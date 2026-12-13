@@ -229,3 +229,23 @@ def get_in_progress_movies_query() -> Dict[str, Any]:
         },
         "id": 1,
     }
+
+
+def get_addon_enabled_query(addon_id: str) -> Dict[str, Any]:
+    """Get whether an add-on is enabled; Kodi answers an error for one it does not know."""
+    return {
+        "jsonrpc": "2.0",
+        "method": "Addons.GetAddonDetails",
+        "params": {"addonid": addon_id, "properties": ["enabled"]},
+        "id": 1,
+    }
+
+
+def set_addon_enabled_query(addon_id: str, enabled: bool) -> Dict[str, Any]:
+    """Enable or disable an add-on."""
+    return {
+        "jsonrpc": "2.0",
+        "method": "Addons.SetAddonEnabled",
+        "params": {"addonid": addon_id, "enabled": enabled},
+        "id": 1,
+    }
