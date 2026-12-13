@@ -15,8 +15,11 @@ All three show the same picture: the whole movie library as a dim wall
 running off into the distance, and in front of it the handful of movies
 EasyMovie picked from it, fanned out like a hand of cards, lit in amber and
 labelled with what EasyMovie weighs (runtime, watched status, the next movie
-in a set, score). The icon and the tagline sit on the left. The fanart dims
-the wall furthest, because Kodi draws the add-on's details over it.
+in a set, score). On the left the name is written large, EASY in white and
+MOVIE in amber, with the tagline below it; the icon sits small in the top
+right corner, because the name inside it is too small to read at these
+sizes. The fanart dims the wall furthest, because Kodi draws the add-on's
+details over it.
 
 Inputs that are not in the repository:
 
@@ -241,29 +244,47 @@ def _compose(size: tuple[int, int], posters: list[str], fonts: Fonts, grid: tupl
 
 
 def _icon(canvas: Image.Image, size: int, x: int, y: int) -> None:
-    """Lighten keeps the icon's glow and drops its black background into the canvas."""
+    """The icon in a corner over the poster wall. A soft dark patch first
+    hides the posters behind it; lighten then keeps the icon's glow and drops
+    its black background into the patch."""
+    pad = size // 4
+    patch = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(patch).rounded_rectangle([x - pad // 2, y - pad // 2, x + size + pad // 2, y + size + pad // 2],
+                                            radius=pad, fill=235)
+    canvas.paste(Image.composite(Image.new("RGB", canvas.size, BACKDROP), canvas,
+                                 patch.filter(ImageFilter.GaussianBlur(pad / 1.5))))
     icon = Image.open(ICON).convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
     canvas.paste(ImageChops.lighter(canvas.crop((x, y, x + size, y + size)), icon), (x, y))
 
 
-def _stacked(canvas: Image.Image, fonts: Fonts, x: int, y: int, size: int, icon: int) -> None:
-    """Icon above the tagline, one phrase per line: the fanart and social preview."""
-    draw = ImageDraw.Draw(canvas)
-    _icon(canvas, icon, x - int(icon * 0.1), y)
-    y += int(icon * 0.95)
+def _wordmark(draw: ImageDraw.ImageDraw, fonts: Fonts, x: int, y: int, size: int) -> int:
+    """EASYMOVIE in the icon's display font, MOVIE in amber; returns its height."""
     font = fonts.big(size)
-    for i, line in enumerate(TAGLINE):
-        last = i == len(TAGLINE) - 1
-        draw.text((x, y), line, font=font, fill=AMBER if last else WHITE, anchor="lt")
-        y += int(size * (1.08 if last else 0.92))
-    draw.text((x + 2, y), SUBLINE, font=fonts.small(int(size * 0.3)), fill=GREY, anchor="lt")
+    draw.text((x, y), "EASY", font=font, fill=WHITE, anchor="lt")
+    draw.text((x + int(font.getlength("EASY")), y), "MOVIE", font=font, fill=AMBER, anchor="lt")
+    return int(draw.textbbox((x, y), "EASYMOVIE", font=font, anchor="lt")[3]) - y
+
+
+def _text_block(canvas: Image.Image, fonts: Fonts, x: int, y: int, name: int,
+                lines: tuple[str, ...], size: int, subline: int) -> None:
+    """The name large, the tagline below it in as many lines as given, and
+    the sub line in grey when subline is not 0."""
+    draw = ImageDraw.Draw(canvas)
+    y += _wordmark(draw, fonts, x, y, name) + int(name * 0.22)
+    font = fonts.big(size)
+    for line in lines:
+        draw.text((x + 2, y), line, font=font, fill=WHITE, anchor="lt")
+        y += int(size * 0.98)
+    if subline:
+        draw.text((x + 4, y + int(size * 0.2)), SUBLINE, font=fonts.small(subline), fill=GREY, anchor="lt")
 
 
 def fanart(posters: list[str], fonts: Fonts) -> None:
     canvas = _compose((1920, 1080), posters, fonts, (16, 6, 150), 0.2,
                       [(0.34, 0.04), (1.15, -0.25), (1.15, 0.80), (0.34, 0.70)], (0.26, 0.38),
                       HAND, 168, (0.77, 0.67))
-    _stacked(canvas, fonts, 120, 150, 150, 220)
+    _icon(canvas, 150, 1920 - 60 - 150, 50)
+    _text_block(canvas, fonts, 120, 300, 250, (" ".join(TAGLINE[:2]), TAGLINE[2]), 86, 34)
     canvas.save(os.path.join(ROOT, "fanart.jpg"), "JPEG", quality=88, optimize=True)
 
 
@@ -271,7 +292,8 @@ def social_preview(posters: list[str], fonts: Fonts) -> None:
     canvas = _compose((1280, 640), posters, fonts, (14, 5, 110), 0.24,
                       [(0.42, 0.02), (1.18, -0.28), (1.18, 0.78), (0.42, 0.68)], (0.38, 0.30),
                       SMALL_HAND, 150, (0.78, 0.6))
-    _stacked(canvas, fonts, 70, 70, 100, 150)
+    _icon(canvas, 110, 1280 - 40 - 110, 30)
+    _text_block(canvas, fonts, 70, 175, 170, (" ".join(TAGLINE[:2]), TAGLINE[2]), 60, 0)
     canvas.save(os.path.join(ASSETS, "social-preview.png"), optimize=True)
 
 
@@ -279,12 +301,8 @@ def banner(posters: list[str], fonts: Fonts) -> None:
     canvas = _compose((1600, 400), posters, fonts, (18, 4, 92), 0.3,
                       [(0.55, -0.05), (1.10, -0.42), (1.10, 1.42), (0.55, 1.05)], (0.55, 0.22),
                       HAND, 92, (0.835, 0.52))
-    draw = ImageDraw.Draw(canvas)
-    _icon(canvas, 230, 40, 85)
-    font = fonts.big(86)
-    draw.text((290, 92), " ".join(TAGLINE[:2]), font=font, fill=WHITE)
-    draw.text((290, 180), TAGLINE[2], font=font, fill=AMBER)
-    draw.text((293, 282), SUBLINE, font=fonts.small(28), fill=GREY)
+    _icon(canvas, 96, 1600 - 20 - 96, 16)
+    _text_block(canvas, fonts, 70, 106, 150, (" ".join(TAGLINE),), 54, 0)
     canvas.save(os.path.join(ASSETS, "banner.png"), optimize=True)
 
 
