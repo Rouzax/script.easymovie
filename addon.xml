@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.easymovie" name="EasyMovie" version="1.4.1" provider-name="Rouzax">
+<addon id="script.easymovie" name="EasyMovie" version="1.4.2" provider-name="Rouzax">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -20,6 +20,12 @@
     <source>https://github.com/Rouzax/script.easymovie</source>
     <platform>all</platform>
     <news>
+v1.4.2 (2026-12-13)
+- Fixed longer EasyMovie messages being cut off, such as the explanation when you create or update a copy
+- Copies of EasyMovie now keep their own icon when they are updated
+- Fixed a new copy of EasyMovie sometimes staying disabled; if Kodi still does not enable it, EasyMovie tells you how
+- EasyMovie now has fanart in Kodi's add-on browser
+
 v1.4.1 (2026-12-07)
 - Fixed EasyMovie's colours briefly turning white or disappearing while Kodi updates your library
 - Dialog headings now keep their bold style on many third-party skins
@@ -37,11 +43,6 @@ v1.3.4 (2026-08-10)
 - Fixed EasyMovie's dialogs appearing as a white box with unreadable text and invisible buttons on some skins, including Arctic Fuse 3
 - EasyMovie's own images are now kept separate from the skin's, so a skin can no longer replace them by accident
 - Affects all Kodi versions, not just the newest one; it depended on which skin you use
-
-v1.3.3 (2026-07-09)
-- Copies of EasyMovie made with the clone feature now match your skin's text style, the same way the main addon does
-- Titles and headings in a clone's windows no longer fall back to the wrong sizes on some skins
-- Nothing changes for the main EasyMovie addon
 
     </news>
   </extension>

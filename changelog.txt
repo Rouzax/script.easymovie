@@ -1,3 +1,45 @@
+v1.4.2 (2026-12-13)
+--------------------------
+New Features:
+  - Added fanart.jpg (1920x1080), declared in addon.xml <assets>, so
+    Kodi's add-on browser shows a backdrop for EasyMovie. It is rendered
+    by docs/art/build_art.py, which also renders the README banner and
+    the social preview used by GitHub and the landing page.
+
+Bug Fixes:
+  - Fixed: the confirm dialog cut off messages longer than two lines,
+    including the clone creation intro, the clone update prompt and the
+    "recently suggested" notice. script-easymovie-confirm.xml now gives
+    the message room for five lines (panel 720x340).
+  - Fixed: updating a clone copied the main add-on's icon.png, so a
+    clone without a saved custom_icon.png took over the icon chosen on
+    the main add-on. update_clone.py now starts from icon_default.png
+    and applies the clone's own choice (its saved image, or a built-in
+    icon, which is saved again when its copy is missing), then removes
+    Kodi's cached thumbnail. An icon problem is logged and no longer
+    stops the update.
+  - Fixed: a new or updated clone could stay disabled on a slow system.
+    clone.py and update_clone.py waited a fixed 3000 ms after
+    UpdateLocalAddons; they now wait for the scan itself. clone.py also
+    waits until Kodi lists the clone, checks that it is enabled, and
+    otherwise tells the user how to enable it (string 32718) and logs
+    clone.register_fail.
+
+Internal:
+  - Lowered the Python target to 3.8, the version the official Kodi 21
+    Windows build runs: ruff target-version py38, pyright pythonVersion
+    3.8. The advisory python38 CI job compiles every shipped file and
+    imports every resources.lib module under Python 3.8.
+  - tests/test_confirm_dialog.py checks that every confirm message
+    fits; tests/test_clone_scripts.py runs clone.py and update_clone.py
+    against a fake Kodi; tests/test_addon_xml.py checks that declared
+    assets exist.
+  - Docs: a "New Clone Is Disabled" troubleshooting entry, the clone
+    icon choices, a README banner and social preview tags on the
+    landing page.
+  - Bumped dev tools (ruff, pytest, pytest-mock, coverage,
+    kodi-addon-checker).
+
 v1.4.1 (2026-12-07)
 --------------------------
 Bug Fixes:
