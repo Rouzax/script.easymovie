@@ -80,10 +80,13 @@ After creating a clone, EasyMovie says the copy was created but Kodi did not ena
 
 After updating EasyMovie, a clone still shows old behavior.
 
+EasyMovie updates its clones by itself about a minute after it is updated, but not while something is playing, not while that clone is open, and not when the clone is disabled. See [Updating Clones](clones.md#updating-clones).
+
 **Solution:**
-1. Launch the clone
-2. Accept the update prompt when it appears
-3. Restart Kodi when prompted
+1. Make sure the clone is enabled in **Settings > Add-ons > My add-ons > Program add-ons**
+2. Launch the clone
+3. Accept the update prompt when it appears
+4. Restart Kodi when prompted
 
 **If no prompt appears:**
 - The clone may already be up to date
