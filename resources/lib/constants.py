@@ -163,3 +163,12 @@ ACTION_TELETEXT_BLUE = 218
 
 # Theme names (for UI display, e.g. preview mode cycling)
 THEME_NAMES = ["Golden Hour", "Ultraviolet", "Ember", "Nightfall"]
+
+# Home-window properties about a copy (clone), each followed by its add-on id.
+# A copy that is open, so its files must not be swapped under it.
+PROP_CLONE_RUNNING_PREFIX = "EasyMovie.CloneRunning."
+# A copy the service is updating right now.
+PROP_CLONE_UPDATING_PREFIX = "EasyMovie.CloneUpdating."
+# Holds the version a copy was just updated to: Kodi keeps reporting the old
+# version for a while. Copies on older versions read this name, so it stays.
+PROP_CLONE_UPDATE_COMPLETE_PREFIX = "EasyMovie.UpdateComplete."
