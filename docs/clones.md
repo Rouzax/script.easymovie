@@ -46,9 +46,9 @@ Each clone can have its own custom icon:
 1. Open the clone's settings
 2. Go to **EasyMovie > Appearance**
 3. Click **Set custom icon**
-4. Choose an image file
+4. Pick one of the built-in theme icons (Golden Hour, Ultraviolet, Ember, Nightfall), or choose **Browse...** to use your own image
 
-This makes it easy to identify different clones at a glance.
+This makes it easy to identify different clones at a glance. To go back to the standard EasyMovie icon, click **Reset to default icon** in the same place.
 
 This sets the add-on's own icon, shown in the add-on browser. For the icon next to the clone in your skin's home menu, see [Menu Icons](menu-icons.md).
 
@@ -62,7 +62,7 @@ When you update EasyMovie (install a new version), clones need to be updated too
 4. Click **Update** to proceed
 5. Restart Kodi when prompted
 
-The update preserves all clone settings and only updates the code files.
+The update preserves all clone settings and only updates the code files. The clone also keeps its own icon: the theme icon or image you chose for it, or the standard EasyMovie icon if you never chose one. It never takes over an icon you set on the main addon.
 
 ## Removing a Clone
 
