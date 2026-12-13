@@ -92,6 +92,12 @@ class FakeKodi:
             def setProperty(self, key, value):
                 kodi.properties[key] = value
 
+            def getProperty(self, key):
+                return kodi.properties.get(key, '')
+
+            def clearProperty(self, key):
+                kodi.properties.pop(key, None)
+
         class Keyboard:
             def __init__(self, *args):
                 pass

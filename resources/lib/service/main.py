@@ -1,8 +1,9 @@
 """
 EasyMovie background service.
 
-Lightweight service that monitors movie playback for set awareness.
-No daemon loop — just a playback monitor and abort wait.
+Monitors movie playback for set awareness, and a minute after it starts
+updates any copies (clones) left on an older version by an update of the
+main add-on (service/clone_updater.py).
 
 Logging:
     Logger: 'service'
@@ -21,6 +22,7 @@ import xbmcaddon
 import xbmcvfs
 
 from resources.lib.constants import CUSTOM_ICON_BACKUP
+from resources.lib.service.clone_updater import make_clone_updater
 from resources.lib.service.playback_monitor import MoviePlaybackMonitor
 from resources.lib.utils import get_logger, invalidate_icon_cache
 
@@ -59,7 +61,7 @@ def _restore_icon_if_needed(addon: xbmcaddon.Addon) -> None:
     if not filecmp.cmp(icon_path, default_path, shallow=False):
         return  # Icon is already custom, no restore needed
 
-    # Icon matches default — upgrade wiped it. Try to restore.
+    # Icon matches default: the upgrade wiped it. Try to restore.
     addon_data = xbmcvfs.translatePath(
         f'special://profile/addon_data/{addon_id}/'
     )
@@ -72,7 +74,7 @@ def _restore_icon_if_needed(addon: xbmcaddon.Addon) -> None:
                  event="icon.restored", source="backup", addon_id=addon_id)
         return
 
-    # No backup — try built-in fallback
+    # No backup: try the built-in fallback
     if icon_choice.startswith('built-in:'):
         filename = icon_choice.split(':', 1)[1]
         builtin_path = os.path.join(addon_path, 'resources', 'icons', filename)
@@ -86,7 +88,7 @@ def _restore_icon_if_needed(addon: xbmcaddon.Addon) -> None:
                      icon=filename, addon_id=addon_id)
             return
 
-    # Custom image with no backup — can't restore
+    # Custom image with no backup: cannot restore
     log.warning("Custom icon backup missing, resetting to default",
                 event="icon.restore_failed", choice=icon_choice,
                 addon_id=addon_id)
@@ -121,13 +123,16 @@ def main() -> None:
     _restore_icon_if_needed(addon)
 
     monitor = xbmc.Monitor()
-    # Must keep reference to prevent garbage collection — Kodi calls
+    # Must keep reference to prevent garbage collection: Kodi calls
     # the Player subclass callbacks as long as the object is alive.
     _player = MoviePlaybackMonitor()
+
+    updater = make_clone_updater(addon.getAddonInfo('path'), version)
 
     while not monitor.abortRequested():
         if monitor.waitForAbort(1):
             break
+        updater.tick()
 
     del _player  # Explicit cleanup before service exit
     log.info(

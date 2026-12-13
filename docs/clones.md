@@ -54,15 +54,25 @@ This sets the add-on's own icon, shown in the add-on browser. For the icon next 
 
 ## Updating Clones
 
-When you update EasyMovie (install a new version), clones need to be updated too:
+When you update EasyMovie (install a new version), it updates its clones by itself:
 
-1. Launch a clone after updating the main addon
-2. EasyMovie detects the version mismatch
-3. A dialog appears: "A new version of EasyMovie is available"
-4. Click **Update** to proceed
-5. Restart Kodi when prompted
+- About a minute after the update, or after Kodi starts, EasyMovie updates every clone that is on an older version.
+- It waits while something is playing, and skips a clone that is open at that moment; it tries that clone again a couple of minutes later.
+- A clone that is disabled in Kodi is left alone.
+- When it is done, a notification says how many clones it updated, for example "Updated 2 copies of EasyMovie."
 
-The update preserves all clone settings and only updates the code files. The clone also keeps its own icon: the theme icon or image you chose for it, or the standard EasyMovie icon if you never chose one. It never takes over an icon you set on the main addon.
+If you open a clone while EasyMovie is updating it, you see "This copy of EasyMovie is being updated. Try again in a moment."
+
+A clone that could not be updated by itself (it was disabled, or its update failed) asks the next time you open it:
+
+1. Launch the clone
+2. A dialog appears: "A new version of EasyMovie is available"
+3. Click **Update** to proceed
+4. Restart Kodi when prompted
+
+If an update fails, the clone keeps its old version and still works; you can try again from the same prompt.
+
+Either way, the update preserves all clone settings and only updates the code files. The clone also keeps its own icon: the theme icon or image you chose for it, or the standard EasyMovie icon if you never chose one. It never takes over an icon you set on the main addon.
 
 ## Removing a Clone
 
