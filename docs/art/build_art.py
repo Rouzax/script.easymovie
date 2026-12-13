@@ -16,9 +16,9 @@ running off into the distance, and in front of it the handful of movies
 EasyMovie picked from it, fanned out like a hand of cards, lit in amber and
 labelled with what EasyMovie weighs (runtime, watched status, the next movie
 in a set, score). On the left the name is written large, EASY in white and
-MOVIE in amber, with the tagline below it; the icon sits small in the top
-right corner, because the name inside it is too small to read at these
-sizes. The fanart dims the wall furthest, because Kodi draws the add-on's
+MOVIE in amber, with the tagline below it. The icon is left out: the name
+inside it is too small to read at these sizes, and the large name already
+says it. The fanart dims the wall furthest, because Kodi draws the add-on's
 details over it.
 
 Inputs that are not in the repository:
@@ -55,7 +55,6 @@ from PIL import (
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 ASSETS = os.path.join(ROOT, "docs", "assets")
-ICON = os.path.join(ROOT, "icon.png")
 
 AMBER = (245, 166, 35)
 INK = (20, 14, 4)
@@ -243,20 +242,6 @@ def _compose(size: tuple[int, int], posters: list[str], fonts: Fonts, grid: tupl
     return canvas
 
 
-def _icon(canvas: Image.Image, size: int, x: int, y: int) -> None:
-    """The icon in a corner over the poster wall. A soft dark patch first
-    hides the posters behind it; lighten then keeps the icon's glow and drops
-    its black background into the patch."""
-    pad = size // 4
-    patch = Image.new("L", canvas.size, 0)
-    ImageDraw.Draw(patch).rounded_rectangle([x - pad // 2, y - pad // 2, x + size + pad // 2, y + size + pad // 2],
-                                            radius=pad, fill=235)
-    canvas.paste(Image.composite(Image.new("RGB", canvas.size, BACKDROP), canvas,
-                                 patch.filter(ImageFilter.GaussianBlur(pad / 1.5))))
-    icon = Image.open(ICON).convert("RGB").resize((size, size), Image.Resampling.LANCZOS)
-    canvas.paste(ImageChops.lighter(canvas.crop((x, y, x + size, y + size)), icon), (x, y))
-
-
 def _wordmark(draw: ImageDraw.ImageDraw, fonts: Fonts, x: int, y: int, size: int) -> int:
     """EASYMOVIE in the icon's display font, MOVIE in amber; returns its height."""
     font = fonts.big(size)
@@ -283,7 +268,6 @@ def fanart(posters: list[str], fonts: Fonts) -> None:
     canvas = _compose((1920, 1080), posters, fonts, (16, 6, 150), 0.2,
                       [(0.34, 0.04), (1.15, -0.25), (1.15, 0.80), (0.34, 0.70)], (0.26, 0.38),
                       HAND, 168, (0.77, 0.67))
-    _icon(canvas, 150, 1920 - 60 - 150, 50)
     _text_block(canvas, fonts, 120, 300, 250, (" ".join(TAGLINE[:2]), TAGLINE[2]), 86, 34)
     canvas.save(os.path.join(ROOT, "fanart.jpg"), "JPEG", quality=88, optimize=True)
 
@@ -292,7 +276,6 @@ def social_preview(posters: list[str], fonts: Fonts) -> None:
     canvas = _compose((1280, 640), posters, fonts, (14, 5, 110), 0.24,
                       [(0.42, 0.02), (1.18, -0.28), (1.18, 0.78), (0.42, 0.68)], (0.38, 0.30),
                       SMALL_HAND, 150, (0.78, 0.6))
-    _icon(canvas, 110, 1280 - 40 - 110, 30)
     _text_block(canvas, fonts, 70, 175, 170, (" ".join(TAGLINE[:2]), TAGLINE[2]), 60, 0)
     canvas.save(os.path.join(ASSETS, "social-preview.png"), optimize=True)
 
@@ -301,7 +284,6 @@ def banner(posters: list[str], fonts: Fonts) -> None:
     canvas = _compose((1600, 400), posters, fonts, (18, 4, 92), 0.3,
                       [(0.55, -0.05), (1.10, -0.42), (1.10, 1.42), (0.55, 1.05)], (0.55, 0.22),
                       HAND, 92, (0.835, 0.52))
-    _icon(canvas, 96, 1600 - 20 - 96, 16)
     _text_block(canvas, fonts, 70, 106, 150, (" ".join(TAGLINE),), 54, 0)
     canvas.save(os.path.join(ASSETS, "banner.png"), optimize=True)
 
