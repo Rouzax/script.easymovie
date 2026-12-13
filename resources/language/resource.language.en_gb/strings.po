@@ -1005,3 +1005,7 @@ msgstr ""
 msgctxt "#32721"
 msgid "This copy of EasyMovie is being updated. Try again in a moment."
 msgstr ""
+
+msgctxt "#32722"
+msgid "The copy was updated, but Kodi did not enable it. You can enable it in Kodi's settings: Add-ons, My add-ons, Program add-ons."
+msgstr ""

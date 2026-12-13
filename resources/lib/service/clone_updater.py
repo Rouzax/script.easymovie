@@ -59,6 +59,10 @@ class CloneBusy(Exception):
     """The copy was opened just as its update began; try it again later."""
 
 
+def _closing() -> bool:
+    return xbmc.Monitor().abortRequested()
+
+
 def _playing() -> bool:
     return xbmc.Player().isPlaying()
 
@@ -90,6 +94,7 @@ class CloneUpdater:
         notify: Callable[[int], None] = _notify,
         clock: Callable[[], float] = time.monotonic,
         start: Callable[[Callable[[], None]], None] = _start_thread,
+        stop: Callable[[], bool] = _closing,
     ) -> None:
         self.version = version
         self._clones = clones
@@ -100,6 +105,7 @@ class CloneUpdater:
         self._notify = notify
         self._clock = clock
         self._start = start
+        self._stop = stop
         self._next = clock() + START_DELAY_S
         self._tried: Set[str] = set()
         self._busy = False
@@ -142,7 +148,9 @@ class CloneUpdater:
             return
         updated = 0
         for clone in outdated:
-            if self._playing():
+            # Kodi closing, or the main add-on being updated, ends the pass
+            # between copies rather than in the middle of one.
+            if self._stop() or self._playing():
                 break
             if self._running(clone.addon_id):
                 continue
@@ -168,6 +176,8 @@ def make_clone_updater(source: str, version: str) -> CloneUpdater:
     def update(clone: Clone) -> None:
         window = xbmcgui.Window(10000)
         updating = PROP_CLONE_UPDATING_PREFIX + clone.addon_id
+        if window.getProperty(updating):
+            raise CloneBusy(clone.addon_id)  # updated from its own prompt
         # Marked before the open check: a copy opened from here on sees the
         # update and does not start one of its own.
         window.setProperty(updating, 'true')

@@ -103,3 +103,32 @@ def test_creating_says_so_when_kodi_does_not_enable_the_clone(kodi, monkeypatch)
     kodi.scan_works = False
     kodi.create(monkeypatch)
     assert kodi.messages == ['#32718']
+
+
+def test_update_waits_for_an_update_already_running(kodi):
+    kodi.properties[f'EasyMovie.CloneUpdating.{CLONE_ID}'] = 'true'
+    kodi.update()
+    assert kodi.messages == ['#32721']
+    assert 'version="1.0.0"' in (kodi.clone / 'addon.xml').read_text()
+    assert kodi.properties[f'EasyMovie.CloneUpdating.{CLONE_ID}'] == 'true'
+
+
+def test_update_marks_the_copy_while_it_runs(kodi, monkeypatch):
+    from resources.lib.data import clone_builder
+    seen = []
+    real = clone_builder.register_clone
+
+    def register(clone_id):
+        seen.append(kodi.properties.get(f'EasyMovie.CloneUpdating.{clone_id}'))
+        return real(clone_id)
+
+    monkeypatch.setattr(clone_builder, 'register_clone', register)
+    kodi.update()
+    assert seen == ['true']
+    assert f'EasyMovie.CloneUpdating.{CLONE_ID}' not in kodi.properties
+
+
+def test_update_says_so_when_kodi_does_not_enable_the_copy(kodi):
+    kodi.ignored_enables = 5
+    kodi.update()
+    assert kodi.messages == ['#32722']

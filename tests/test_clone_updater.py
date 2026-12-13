@@ -50,7 +50,7 @@ class Box:
             clones=self.list_clones, state=self.state,
             playing=lambda: self.playing, running=lambda a: a in self.running,
             update=self.update, notify=self.notified.append,
-            clock=lambda: self.now, start=lambda run: run())
+            clock=lambda: self.now, start=lambda run: run(), stop=lambda: False)
         parts.update(overrides)
         return cu.CloneUpdater(VERSION, **parts)
 
@@ -235,3 +235,25 @@ def test_real_update_fails_when_kodi_does_not_enable_the_copy(kodi):
     with pytest.raises(RuntimeError):
         updater._update(clone)
     assert f'EasyMovie.UpdateComplete.{clone.addon_id}' not in kodi.properties
+
+
+def test_real_update_leaves_a_copy_another_update_holds(kodi):
+    clone = _outdated_copy(kodi)
+    kodi.properties[f'EasyMovie.CloneUpdating.{clone.addon_id}'] = 'true'
+    updater = cu.make_clone_updater(str(kodi.source), kodi.version)
+
+    with pytest.raises(cu.CloneBusy):
+        updater._update(clone)
+
+    assert 'version="1.0.0"' in (kodi.clone / 'addon.xml').read_text()
+    assert kodi.properties[f'EasyMovie.CloneUpdating.{clone.addon_id}'] == 'true'
+
+
+def test_no_copy_is_started_once_kodi_is_closing():
+    box = Box()
+    closing = []
+    updater = box.updater(stop=lambda: bool(closing))
+    closing.append(True)
+    box.now = cu.START_DELAY_S
+    updater.tick()
+    assert box.updated == []

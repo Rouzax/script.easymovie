@@ -63,7 +63,7 @@ When you update EasyMovie (install a new version), it updates its clones by itse
 
 If you open a clone while EasyMovie is updating it, you see "This copy of EasyMovie is being updated. Try again in a moment."
 
-A clone that could not be updated by itself (it was disabled, or its update failed) asks the next time you open it:
+A clone whose update failed asks the next time you open it. A disabled clone cannot be opened, so enable it first in **Settings > Add-ons > My add-ons > Program add-ons**; it then asks when you open it:
 
 1. Launch the clone
 2. A dialog appears: "A new version of EasyMovie is available"

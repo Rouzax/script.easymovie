@@ -71,3 +71,40 @@ def test_mark_updated_sets_the_flag_old_copies_read(kodi):
 
 def test_icon_choice_of_a_copy_kodi_does_not_know(kodi):
     assert clone_builder.icon_choice('script.easymovie.unknown') == ''
+
+
+def test_a_build_leaves_another_builds_folder_alone(kodi):
+    temp = kodi.source.parent.parent.parent / 'temp'
+    other = temp / f'easymovie_build_{CLONE_ID}'
+    other.mkdir()
+    (other / 'in-progress.txt').write_text('another build', encoding='utf-8')
+
+    _build(kodi)
+
+    assert (other / 'in-progress.txt').read_text() == 'another build'
+
+
+@pytest.mark.parametrize('error', [OSError('disk full'), SystemExit()])
+def test_a_failed_swap_puts_the_old_copy_back(kodi, monkeypatch, error):
+    _old_copy(kodi)
+    real_move = clone_builder.shutil.move
+
+    def move(src, dst):
+        if os.path.basename(str(src)).startswith('easymovie_build_'):
+            raise error
+        return real_move(src, dst)
+
+    monkeypatch.setattr(clone_builder.shutil, 'move', move)
+    with pytest.raises(type(error)):
+        _build(kodi)
+
+    assert (kodi.clone / 'still-here.txt').read_text() == 'old'
+    assert 'version="1.0.0"' in (kodi.clone / 'addon.xml').read_text()
+    temp = kodi.source.parent.parent.parent / 'temp'
+    assert os.listdir(temp) == []
+
+
+def test_register_retries_an_enable_kodi_ignored(kodi):
+    _build(kodi)
+    kodi.ignored_enables = 1
+    assert clone_builder.register_clone(CLONE_ID) is True
