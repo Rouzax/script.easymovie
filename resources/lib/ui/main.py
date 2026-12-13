@@ -35,6 +35,9 @@ from resources.lib.constants import (
     MODE_ASK,
     MODE_BROWSE,
     MODE_PLAYLIST,
+    PROP_CLONE_RUNNING_PREFIX,
+    PROP_CLONE_UPDATE_COMPLETE_PREFIX,
+    PROP_CLONE_UPDATING_PREFIX,
     PROP_PLAYLIST_RUNNING,
     RESURFACE_WINDOWS,
 )
@@ -97,9 +100,16 @@ def _check_clone_version(addon_id: str, addon_path: str) -> bool:
 
     log = get_logger('default')
 
-    # Check if we just updated (Kodi cache may still report old version)
     window = xbmcgui.Window(10000)
-    update_flag = f'EasyMovie.UpdateComplete.{addon_id}'
+    # The service is updating this copy: a second update would clash with it
+    if window.getProperty(PROP_CLONE_UPDATING_PREFIX + addon_id):
+        log.info("Clone is being updated", event="clone.update_busy",
+                 addon_id=addon_id)
+        notify(lang(32721))
+        return False
+
+    # Check if we just updated (Kodi cache may still report old version)
+    update_flag = PROP_CLONE_UPDATE_COMPLETE_PREFIX + addon_id
     parent_addon = xbmcaddon.Addon(ADDON_ID)
     parent_version = parent_addon.getAddonInfo('version')
 
@@ -265,9 +275,26 @@ def _run_wizard_and_filter(
 def main(addon_id: str = ADDON_ID) -> None:
     """Entry point for the EasyMovie addon.
 
+    A copy (clone) is marked open on the Home window while it runs, so the
+    service does not swap its files under it.
+
     Args:
         addon_id: Addon ID (different for clones).
     """
+    if addon_id == ADDON_ID:
+        _run(addon_id)
+        return
+    import xbmcgui
+    window = xbmcgui.Window(10000)
+    window.setProperty(PROP_CLONE_RUNNING_PREFIX + addon_id, 'true')
+    try:
+        _run(addon_id)
+    finally:
+        window.clearProperty(PROP_CLONE_RUNNING_PREFIX + addon_id)
+
+
+def _run(addon_id: str) -> None:
+    """Run EasyMovie for the main add-on or a copy."""
     import xbmc
     import xbmcaddon
     log = get_logger('default')
