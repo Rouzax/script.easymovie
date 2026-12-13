@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.easymovie" name="EasyMovie" version="1.4.2" provider-name="Rouzax">
+<addon id="script.easymovie" name="EasyMovie" version="1.5.0" provider-name="Rouzax">
   <requires>
     <import addon="xbmc.python" version="3.0.1"/>
   </requires>
@@ -20,6 +20,11 @@
     <source>https://github.com/Rouzax/script.easymovie</source>
     <platform>all</platform>
     <news>
+v1.5.0 (2026-12-13)
+- Copies of EasyMovie now update themselves about a minute after EasyMovie is updated, with one notification when they are done
+- They wait while something plays, and a copy that is open is updated a little later
+- A failed update now leaves the copy as it was, instead of removing it
+
 v1.4.2 (2026-12-13)
 - Fixed longer EasyMovie messages being cut off, such as the explanation when you create or update a copy
 - Copies of EasyMovie now keep their own icon when they are updated
@@ -38,11 +43,6 @@ v1.4.0 (2026-11-07)
 v1.3.5 (2026-10-03)
 - Fixed Kodi crashing when EasyMovie showed a movie whose title, plot or file path in your library contains an unusual character
 - Such characters now show as a placeholder symbol instead
-
-v1.3.4 (2026-08-10)
-- Fixed EasyMovie's dialogs appearing as a white box with unreadable text and invisible buttons on some skins, including Arctic Fuse 3
-- EasyMovie's own images are now kept separate from the skin's, so a skin can no longer replace them by accident
-- Affects all Kodi versions, not just the newest one; it depended on which skin you use
 
     </news>
   </extension>

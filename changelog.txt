@@ -1,3 +1,40 @@
+v1.5.0 (2026-12-13)
+--------------------------
+New Features:
+  - Copies (clones) now update themselves. About a minute after the
+    service starts (Kodi restarts it whenever EasyMovie is updated), it
+    updates every enabled copy on another version than the main add-on
+    while nothing plays, skipping a copy that is open (tried again two
+    minutes later), and shows one notification with the count (strings
+    32719, 32720). A copy that fails is not retried until the next
+    start and still asks when opened. Runs in its own thread
+    (service/clone_updater.py), ported from EasyTV.
+  - Opening a copy while it is being updated shows a notice (string
+    32721) instead of starting a second update. A copy marks itself open
+    (EasyMovie.CloneRunning.<id>) while it runs; an update marks the copy
+    (EasyMovie.CloneUpdating.<id>), and update_clone.py, which copies on
+    older versions start, honours that mark.
+
+Bug Fixes:
+  - Fixed: a failed update from a copy's prompt deleted the copy. The
+    build now goes to a temp folder of its own, and the old copy is
+    moved aside and put back if the swap fails, also when Kodi stops the
+    add-on mid-update.
+  - Fixed: an update that Kodi left disabled still reported success, and
+    the copy vanished from the menu. Kodi is asked to enable it once
+    more; if it stays disabled the prompt update says how to enable it
+    (string 32722).
+
+Internal:
+  - The build steps shared by clone.py, update_clone.py and the service
+    live in data/clone_builder.py; data/clones.py lists installed copies
+    and their state; the Addons JSON-RPC queries are in data/queries.py.
+    update_clone.py keeps its RunScript arguments and puts the add-on
+    root on sys.path to import resources.lib.
+  - Tests run the real clone scripts and builder against a fake Kodi
+    (tests/clone_kodi.py), plus tests/test_clone_updater.py and
+    tests/test_clones.py.
+
 v1.4.2 (2026-12-13)
 --------------------------
 New Features:
