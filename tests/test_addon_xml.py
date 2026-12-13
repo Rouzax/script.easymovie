@@ -55,3 +55,20 @@ def test_news_starts_with_current_version(addon_root):
     assert news.startswith("v{0} ".format(version)), (
         "<news> should lead with the current version v{0}".format(version)
     )
+
+
+def test_declared_assets_exist(addon_root):
+    """Every file under <assets> must ship, and the add-on declares a fanart.
+
+    Kodi shows the fanart behind the add-on's details in the add-on browser;
+    a declared file that is missing shows nothing and fails the repository
+    checker. The art is rendered by docs/art/build_art.py.
+    """
+    assets = addon_root.find('.//assets')
+    assert assets is not None, "addon.xml should declare <assets>"
+    tags = {child.tag for child in assets}
+    assert {'icon', 'fanart'} <= tags, "addon.xml should declare an icon and a fanart"
+    root = os.path.dirname(ADDON_XML)
+    for child in assets:
+        path = os.path.join(root, (child.text or '').strip())
+        assert os.path.isfile(path), "<{0}> names {1}, which does not exist".format(child.tag, child.text)

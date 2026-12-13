@@ -1,3 +1,5 @@
+![EasyMovie: No scrolling. No deciding. Just movie night.](docs/assets/banner.png)
+
 # EasyMovie
 
 **Simplify movie night.**
