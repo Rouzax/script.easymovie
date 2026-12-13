@@ -68,6 +68,14 @@ EasyMovie suggests the wrong "next" movie in a collection.
 
 ---
 
+### New Clone Is Disabled
+
+After creating a clone, EasyMovie says the copy was created but Kodi did not enable it.
+
+**Solution:** The clone is complete, only switched off. Go to Kodi's **Settings > Add-ons > My add-ons > Program add-ons**, select the clone, and choose **Enable**. If it isn't listed yet, restart Kodi first.
+
+---
+
 ### Clone Won't Update
 
 After updating EasyMovie, a clone still shows old behavior.

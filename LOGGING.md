@@ -140,7 +140,7 @@ Events follow the pattern: `domain.action`
 | `continuation` | Set continuation      | `continuation.prompt`, `continuation.accepted`, `continuation.declined`, `continuation.fail` |
 | `history`      | Re-suggestion tracking| `history.save`, `history.prune`, `history.exhausted`, `history.save_fail`, `history.load_fail` |
 | `ui`           | User interface        | `ui.open`, `ui.select`, `ui.browse`, `ui.surprise`, `ui.pool_reset` |
-| `clone`        | Clone operations      | `clone.create`, `clone.fail`                           |
+| `clone`        | Clone operations      | `clone.create`, `clone.fail`, `clone.register_fail`    |
 | `selector`     | Genre/rating picker   | `selector.open`, `selector.save`                       |
 | `skinfont`     | Skin-adaptive fonts (kodi#28534) | `skinfont.generate` (INFO), `skinfont.fallback` (WARNING), `skinfont.error` (ERROR), `skinfont.bad_id` (WARNING), `skinfont.skip` (DEBUG) |
 
